@@ -1,0 +1,561 @@
+/* Maya Texture Converter - Dark Theme */
+
+/* Main Window - Very dark blue-tinted slate matching reference exactly */
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 #0a0f1e, stop:0.5 #1e293b, stop:1 #0a0f1e);
+}
+
+QWidget {
+    color: #f1f5f9;
+    background-color: transparent;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Central Widget - Must have same background as QMainWindow to prevent black showing through */
+QWidget#containerMain {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 #0a0f1e, stop:0.5 #1e293b, stop:1 #0a0f1e);
+}
+
+/* Header - Darker with better separation */
+QWidget#header {
+    background-color: rgba(15, 23, 42, 0.7);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+/* Mode Tabs - Darker background */
+QWidget#modeTabs {
+    background-color: rgba(15, 23, 42, 0.6);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+QPushButton#convertingTab,
+QPushButton#datapubTab {
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #64748b;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 12px 24px;
+}
+
+QPushButton#convertingTab:checked {
+    color: #34d399;
+    border-bottom-color: #34d399;
+    background-color: rgba(15, 23, 42, 0.7);
+}
+
+QPushButton#datapubTab:checked {
+    color: #a855f7;
+    border-bottom-color: #a855f7;
+    background-color: rgba(15, 23, 42, 0.7);
+}
+
+/* Main Cards Section */
+QWidget#mainCardsSection {
+    background-color: transparent;
+}
+
+/* Project Card - Large Blue Card with deeper gradient */
+QWidget#projectCard {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(30, 58, 138, 0.4),
+                stop:1 rgba(29, 78, 216, 0.25));
+    border: 2px solid rgba(59, 130, 246, 0.5);
+    border-radius: 16px;
+}
+
+/* Workflow Cards - More vibrant gradients with visible frames */
+QWidget#workflowCard_blue {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(59, 130, 246, 0.25),
+                stop:1 rgba(37, 99, 235, 0.18));
+    border: 2px solid rgba(59, 130, 246, 0.6);
+    border-radius: 12px;
+}
+
+QWidget#workflowCard_purple {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(168, 85, 247, 0.25),
+                stop:1 rgba(147, 51, 234, 0.18));
+    border: 2px solid rgba(168, 85, 247, 0.6);
+    border-radius: 12px;
+}
+
+QWidget#workflowCard_green {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(52, 211, 153, 0.25),
+                stop:1 rgba(16, 185, 129, 0.18));
+    border: 2px solid rgba(52, 211, 153, 0.6);
+    border-radius: 12px;
+}
+
+QWidget#workflowCard_blue_3 {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(52, 211, 153, 0.25),
+                stop:1 rgba(16, 185, 129, 0.18));
+    border: 2px solid rgba(52, 211, 153, 0.6);
+    border-radius: 12px;
+}
+
+/* Maya Settings Panel - Darker background with proper padding */
+QWidget#mayaSettings {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 16px;
+}
+
+/* Maya Settings Labels - Ensure consistent alignment */
+QWidget#mayaSettings QLabel {
+    padding-left: 0px;
+    padding-right: 0px;
+    text-align: left;
+}
+
+/* Settings Panel - Darker */
+QWidget#settingsPanel {
+    background-color: rgba(15, 23, 42, 0.5);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+QComboBox#projectCombo,
+QComboBox#mayaVersionCombo {
+    background-color: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QComboBox#projectCombo:hover,
+QComboBox#mayaVersionCombo:hover {
+    background-color: rgba(51, 65, 85, 0.9);
+    border-color: rgba(59, 130, 246, 0.6);
+}
+
+QLineEdit#sourceField,
+QLineEdit#destField {
+    background-color: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+QLineEdit#sourceField:focus,
+QLineEdit#destField:focus {
+    border-color: rgba(59, 130, 246, 0.6);
+}
+
+/* Content and Container Areas - All transparent to show gradient */
+QWidget#statsArea,
+QWidget#statusFilterAndActions {
+    background-color: transparent;
+}
+
+/* Stat Cards - Color-coded borders with depth and glow effects */
+/* TASK 1: Fix Stats Card Styling - padding: 20px, border-radius: 12px, min-height: 120px */
+
+/* Card 1: 전체 파일 (Dark Blue - matching reference) */
+QWidget#statCard_total {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(30, 58, 138, 0.15),
+                stop:1 rgba(30, 64, 175, 0.1));
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+}
+
+/* Card 2: 대기중 (Dark Gray - matching reference) */
+QWidget#statCard_waiting {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(71, 85, 105, 0.15),
+                stop:1 rgba(71, 85, 105, 0.1));
+    border: 1px solid rgba(107, 114, 128, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+}
+
+/* Card 3: 처리중 (Dark Brown/Orange - matching reference) */
+QWidget#statCard_processing {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(92, 64, 51, 0.15),
+                stop:1 rgba(92, 64, 51, 0.1));
+    border: 1px solid rgba(146, 91, 50, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+}
+
+/* Card 4: 완료 (Dark Teal - matching reference) */
+QWidget#statCard_done {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(19, 78, 74, 0.15),
+                stop:1 rgba(15, 118, 110, 0.1));
+    border: 1px solid rgba(20, 184, 166, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+}
+
+/* Status Filter Tabs - Pill-shaped toggle buttons */
+QWidget#statusFilterTabs {
+    background-color: transparent;
+}
+
+/* Status Filter Buttons - Sharper colors */
+QPushButton#filterAll,
+QPushButton#filterPending,
+QPushButton#filterProcessing,
+QPushButton#filterCompleted,
+QPushButton#filterFailed,
+QPushButton#filterHistory {
+    background-color: transparent;
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 20px;
+    color: #94a3b8;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 8px 18px;
+    min-width: 80px;
+}
+
+/* Active tab (Blue) */
+QPushButton#filterAll:checked,
+QPushButton#filterPending:checked,
+QPushButton#filterProcessing:checked,
+QPushButton#filterCompleted:checked,
+QPushButton#filterFailed:checked,
+QPushButton#filterHistory:checked {
+    background-color: rgba(59, 130, 246, 0.35);
+    border-color: rgba(59, 130, 246, 0.6);
+    color: #93c5fd;
+}
+
+/* Hover state */
+QPushButton#filterAll:hover,
+QPushButton#filterPending:hover,
+QPushButton#filterProcessing:hover,
+QPushButton#filterCompleted:hover,
+QPushButton#filterFailed:hover,
+QPushButton#filterHistory:hover {
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+/* Workflow Flow Cards - Enhanced gradients with depth */
+QWidget#workflowArea {
+    background-color: transparent;
+}
+
+/* Source Directory Card (Blue) */
+QPushButton#flowCard_blue {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(59, 130, 246, 0.3),
+                stop:1 rgba(37, 99, 235, 0.2));
+    border: 2px solid rgba(59, 130, 246, 0.5);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+QPushButton#flowCard_blue:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(59, 130, 246, 0.4),
+                stop:1 rgba(37, 99, 235, 0.3));
+}
+
+/* Render Farm Card (Purple) */
+QPushButton#flowCard_purple {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(168, 85, 247, 0.3),
+                stop:1 rgba(147, 51, 234, 0.2));
+    border: 2px solid rgba(168, 85, 247, 0.5);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+QPushButton#flowCard_purple:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(168, 85, 247, 0.4),
+                stop:1 rgba(147, 51, 234, 0.3));
+}
+
+/* Converting/Output Card (Green) */
+QPushButton#flowCard_green {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(52, 211, 153, 0.3),
+                stop:1 rgba(5, 150, 105, 0.2));
+    border: 2px solid rgba(52, 211, 153, 0.5);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+QPushButton#flowCard_green:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 rgba(52, 211, 153, 0.4),
+                stop:1 rgba(5, 150, 105, 0.3));
+}
+
+/* Action Buttons Area - Darker */
+QWidget#actionButtons {
+    background-color: rgba(15, 23, 42, 0.6);
+    border-top: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+/* Action Buttons - Primary colors for key actions */
+/* 파일 스캔 Button (Blue #3b82f6) */
+QPushButton#scanButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #3b82f6, stop:1 #2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+QPushButton#scanButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #2563eb, stop:1 #1d4ed8);
+}
+
+/* Tractor 변환 Button (Green #10b981) */
+QPushButton#convertButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #10b981, stop:1 #059669);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+QPushButton#convertButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #059669, stop:1 #047857);
+}
+
+/* Refresh Button (Gray #334155) */
+QPushButton#refreshButton {
+    background-color: #334155;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+QPushButton#refreshButton:hover {
+    background-color: #475569;
+}
+
+/* File Tree - darker background matching reference */
+QTreeWidget#fileTree {
+    background-color: rgba(10, 16, 33, 0.95);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 12px;
+    outline: none;
+    color: #e2e8f0;
+    font-size: 12px;
+}
+
+/* Compact Table Dimensions - matching reference */
+QTreeWidget#fileTree::item {
+    padding: 6px 12px;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+    min-height: 36px;
+    max-height: 36px;
+    background-color: transparent;  /* item.setBackground() 적용을 위해 transparent */
+}
+
+QTreeWidget#fileTree::item:hover {
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+QTreeWidget#fileTree::item:selected {
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+QTreeWidget#fileTree::branch {
+    background-color: transparent;
+}
+
+QHeaderView::section {
+    background-color: rgba(15, 23, 42, 0.95);
+    color: #94a3b8;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    font-weight: bold;
+    font-size: 11px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+/* Sidebar - Darker matching reference */
+QWidget#sidebar {
+    background-color: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 12px;
+}
+
+QWidget#quickInfo {
+    background-color: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Dialogs */
+QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 #1e293b, stop:1 #0f172a);
+    border: 1px solid rgba(71, 85, 105, 0.7);
+    border-radius: 16px;
+}
+
+QLabel {
+    color: #e2e8f0;
+}
+
+QRadioButton {
+    color: #e2e8f0;
+    spacing: 8px;
+}
+
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    border: 2px solid rgb(71, 85, 105);
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+QRadioButton::indicator:checked {
+    border-color: rgb(59, 130, 246);
+    background-color: rgb(59, 130, 246);
+}
+
+QCheckBox {
+    color: #e2e8f0;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid rgb(71, 85, 105);
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+QCheckBox::indicator:checked {
+    border-color: rgb(59, 130, 246);
+    background-color: rgb(59, 130, 246);
+}
+
+QTextEdit {
+    background-color: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 8px;
+    padding: 8px;
+    color: #e2e8f0;
+}
+
+QTextEdit:focus {
+    border-color: rgba(59, 130, 246, 0.7);
+}
+
+QPushButton {
+    background-color: rgba(51, 65, 85, 0.8);
+    color: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: rgba(71, 85, 105, 0.9);
+}
+
+QPushButton:pressed {
+    background-color: rgba(30, 41, 59, 0.9);
+}
+
+/* Priority Frame - Border for priority editor container */
+QWidget#priorityFrame_1 {
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 8px;
+    background-color: transparent;
+}
+
+/* Priority Line Edit */
+QLineEdit#priorityLineEdit_1 {
+    background-color: rgba(30, 41, 59, 0.9);
+    color: #e2e8f0;
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QLineEdit#priorityLineEdit_1:focus {
+    background-color: rgba(51, 65, 85, 0.9);
+    border-color: rgba(59, 130, 246, 0.6);
+}
+
+QLineEdit#priorityLineEdit_1:read-only {
+    background-color: rgba(30, 41, 59, 0.7);
+    color: #94a3b8;
+}
+
+/* Scrollbars */
+QScrollBar:vertical {
+    background-color: rgba(30, 41, 59, 0.5);
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: rgba(71, 85, 105, 0.7);
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: rgba(100, 116, 139, 0.9);
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: rgba(30, 41, 59, 0.5);
+    height: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: rgba(71, 85, 105, 0.7);
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: rgba(100, 116, 139, 0.9);
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}

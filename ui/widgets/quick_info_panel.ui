@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/widgets/quick_info_panel</class>
+  <widget class="QWidget" name="/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/widgets/quick_info_panel">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>300</width>
+        <height>250</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/widgets/quick_info_panel</string>
+    </property>
+  </widget>
+</ui>

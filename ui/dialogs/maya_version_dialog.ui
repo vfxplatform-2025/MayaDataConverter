@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/dialogs/maya_version_dialog</class>
+  <widget class="QDialog" name="/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/dialogs/maya_version_dialog">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>400</width>
+        <height>350</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>/storage/.NAS5/rocky9_core/TD/users/chulho/project/TPM2/MayaDataConverter/ui/dialogs/maya_version_dialog</string>
+    </property>
+    <widget class="QLabel" name="titleLabel">
+      <property name="geometry">
+        <rect>
+          <x>50</x>
+          <y>30</y>
+          <width>300</width>
+          <height>35</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Maya 버전 선택</string>
+      </property>
+      <property name="font">
+        <font>
+          <pointSize>16</pointSize>
+          <bold>True</bold>
+        </font>
+      </property>
+    </widget>
+    <widget class="QRadioButton" name="maya2024Radio">
+      <property name="geometry">
+        <rect>
+          <x>50</x>
+          <y>90</y>
+          <width>300</width>
+          <height>50</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Maya 2024 (m24)</string>
+      </property>
+    </widget>
+    <widget class="QRadioButton" name="maya2023Radio">
+      <property name="geometry">
+        <rect>
+          <x>50</x>
+          <y>150</y>
+          <width>300</width>
+          <height>50</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Maya 2023 (m23)</string>
+      </property>
+    </widget>
+    <widget class="QRadioButton" name="maya2018Radio">
+      <property name="geometry">
+        <rect>
+          <x>50</x>
+          <y>210</y>
+          <width>300</width>
+          <height>50</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>Maya 2018 (m8)</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="okButton">
+      <property name="geometry">
+        <rect>
+          <x>220</x>
+          <y>290</y>
+          <width>80</width>
+          <height>35</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>확인</string>
+      </property>
+    </widget>
+    <widget class="QPushButton" name="cancelButton">
+      <property name="geometry">
+        <rect>
+          <x>310</x>
+          <y>290</y>
+          <width>80</width>
+          <height>35</height>
+        </rect>
+      </property>
+      <property name="text">
+        <string>취소</string>
+      </property>
+    </widget>
+  </widget>
+</ui>

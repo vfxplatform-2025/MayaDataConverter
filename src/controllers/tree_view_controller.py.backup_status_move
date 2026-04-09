@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Tree view와 history table을 관리하는 컨트롤러
+각 탭에 대한 QTreeWidget을 캡슐화하여 MVC Controller 역할을 분리
+"""
+
+from typing import List, Tuple
+
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QBrush, QColor
+from PySide6.QtWidgets import QTreeWidgetItem, QTableView, QWidget
+
+from src.models.history_model import HistoryTableModel
+from src.models.task_repository import TaskRepository
+
+
+class TreeViewController:
+    """Tree/History 전환과 필터 적용을 담당하는 컨트롤러"""
+
+    STATUS_COLORS = {
+        "QUEUED": "#3b82f6",
+        "RUNNING": "#eab308",
+        "DONE": "#10b981",
+        "FAILED": "#ef4444",
+    }
+
+    def __init__(self, tree_widget, tab_index: int, task_repository: TaskRepository):
+        self.tree = tree_widget
+        self.tab_index = tab_index
+        self.current_filter = "all"
+        self.history_table = None
+        self.history_model = None
+        self.filter_controller = None
+        self.task_repository = task_repository
+        self._setup_tree_styling()
+        self._setup_item_click_handler()
+
+    def _setup_tree_styling(self):
+        if not self.tree:
+            return
+
+        # 모든 헤더를 좌측 정렬로 설정
+        header = self.tree.header()
+        if header:
+            header.setDefaultAlignment(Qt.AlignLeft)
+
+        # 헤더 클릭으로 정렬 기능 활성화
+        self.tree.setSortingEnabled(True)
+
+        # 기본 정렬: FILE NAME 컬럼 (인덱스 1) 오름차순
+        self.tree.sortByColumn(1, Qt.AscendingOrder)
+
+    def _setup_item_click_handler(self):
+        if not self.tree:
+            return
+        self.tree.itemPressed.connect(self._on_item_clicked)
+
+    def _on_item_clicked(self, item, column):
+        if self.history_table and not self.history_table.isHidden():
+            return
+
+        if column == 0:
+            return
+
+        if item.flags() & Qt.ItemIsUserCheckable:
+            current_state = item.checkState(0)
+            new_state = Qt.Unchecked if current_state == Qt.Checked else Qt.Checked
+            item.setCheckState(0, new_state)
+
+            if self.filter_controller:
+                self.filter_controller.update_file_counter_labels()
+
+    def _setup_history_table(self):
+        if self.history_table:
+            return
+
+        parent = self.tree.parent()
+        self.history_table = QTableView(parent)
+        tree_layout = parent.layout() if parent else None
+        if tree_layout:
+            tree_layout.addWidget(self.history_table)
+
+        self.history_model = HistoryTableModel()
+        self.history_table.setModel(self.history_model)
+        self.history_table.horizontalHeader().setStretchLastSection(False)
+        column_widths = [70, 120, 450, 110, 150, 150, 80, 120]
+        for i, width in enumerate(column_widths):
+            self.history_table.setColumnWidth(i, width)
+
+        self.history_table.setAlternatingRowColors(False)
+        self.history_table.setSelectionBehavior(QTableView.SelectRows)
+        self.history_table.setSelectionMode(QTableView.SingleSelection)
+        self.history_table.hide()
+        print(f"✓ History table view created for tab {self.tab_index}")
+
+    def populate(self, data: List[Tuple], is_history: bool = False):
+        if not self.tree:
+            return
+
+        if is_history:
+            self._setup_history_table()
+            self.history_model.setData(data)
+            self.tree.hide()
+            self.history_table.show()
+            print(f"✓ Populated {len(data)} items (virtualized table)")
+            return
+
+        if self.history_table:
+            self.history_table.hide()
+        self.tree.show()
+        self.tree.setUpdatesEnabled(False)
+        self.tree.clear()
+
+        # 데이터 구조: (에셋코드, 실제이름, X_proxy이름, 날짜, 상태, 마지막변환, 수정시간, Latest, JobID, 타입)
+        # 컬럼 순서: SELECT, STATUS, FILE NAME, TYPE, FTP dir, DATE, X_proxy, LAST CONVERT, JOB ID, LATEST
+        for asset_code, real_name, x_proxy_name, ftp_date, status, last_convert, mtime, latest, job_id, asset_type in data:
+            item = QTreeWidgetItem(self.tree)
+            item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+            item.setCheckState(0, Qt.Checked)
+            item.setText(1, status)        # STATUS (위치 변경: 5 → 1)
+            item.setText(2, real_name)     # FILE NAME (위치 변경: 1 → 2)
+            item.setText(3, asset_type)    # TYPE (위치 변경: 2 → 3)
+            item.setText(4, x_proxy_name)  # FTP dir (위치 변경: 3 → 4)
+            item.setText(5, ftp_date)      # DATE (위치 변경: 4 → 5)
+            item.setText(6, mtime)         # X_proxy (위치 유지: 6)
+            item.setText(7, last_convert)  # LAST CONVERT (위치 유지: 7)
+            item.setText(8, job_id)        # JOB ID (위치 유지: 8)
+            item.setText(9, "✓" if latest else "✗")  # LATEST (위치 유지: 9)
+
+            color = self.STATUS_COLORS.get(status)
+            if color:
+                item.setForeground(1, QBrush(QColor(color)))
+
+            latest_color = "#10b981" if latest else "#ef4444"
+            item.setForeground(9, QBrush(QColor(latest_color)))
+
+        self.tree.setUpdatesEnabled(True)
+
+        # 데이터 로드 후 FILE NAME 컬럼으로 정렬 (컬럼 2번으로 변경)
+        self.tree.sortByColumn(2, Qt.AscendingOrder)
+
+        print(f"✓ Populated {len(data)} items (tree widget)")
+
+    def apply_filter(self, filter_type: str):
+        self.current_filter = filter_type
+        data = self.task_repository.get_filtered_tasks(self.tab_index, filter_type)
+
+        # 전체 필터일 때 헤더를 "ASSETS"로 변경하고 데이터 그룹화
+        if filter_type == "all":
+            self._switch_to_asset_view()
+            grouped_data = self._group_by_asset(data)
+            self.populate_asset_view(grouped_data)
+        else:
+            self._switch_to_file_view()
+            self.populate(data)
+
+        filter_names = {
+            "all": "전체",
+            "pending": "대기 (QUEUED)",
+            "processing": "처리중 (RUNNING)",
+            "completed": "완료 (DONE)",
+            "failed": "실패 (FAILED)",
+            "history": "History (DONE+FAILED)",
+        }
+
+        tab_names = ["Tractor", "Folder Copy", "Server Copy"]
+        tab_name = tab_names[self.tab_index] if self.tab_index < len(tab_names) else f"Tab{self.tab_index + 1}"
+        filter_name = filter_names.get(filter_type, filter_type)
+        print(f"  ✓ {tab_name}: {filter_name} - {len(data)} items")
+        return len(data)
+
+    def _switch_to_asset_view(self):
+        """전체 필터: FILE NAME → ASSETS (shotgun) 헤더로 변경"""
+        if not self.tree:
+            return
+        header_item = self.tree.headerItem()
+        if header_item:
+            header_item.setText(1, "ASSETS (shotgun)")
+            # TYPE 컬럼(2번)은 UI에 이미 정의됨
+
+    def _switch_to_file_view(self):
+        """다른 필터: ASSETS → FILE NAME 헤더로 변경"""
+        if not self.tree:
+            return
+        header_item = self.tree.headerItem()
+        if header_item:
+            header_item.setText(1, "FILE NAME")
+            header_item.setText(3, "FTP dir")
+            # TYPE 컬럼(2번)은 그대로 유지
+
+    def _group_by_asset(self, data: List[Tuple]) -> dict:
+        """Asset 이름별로 데이터 그룹화"""
+        grouped = {}
+        # 데이터 구조: (에셋코드, 실제이름, X_proxy이름, 날짜, 상태, 마지막변환, 수정시간, Latest, JobID, 타입)
+        for item in data:
+            # 데이터가 10개 요소인지 확인
+            if len(item) != 10:
+                print(f"⚠ Skipping item with {len(item)} elements (expected 10): {item[:3] if len(item) >= 3 else item}")
+                continue
+
+            asset_code, real_name, x_proxy_name, ftp_date, status, last_convert, mtime, latest, job_id, asset_type = item
+            if asset_code not in grouped:
+                grouped[asset_code] = []
+            grouped[asset_code].append((asset_code, real_name, x_proxy_name, ftp_date, status, last_convert, mtime, latest, job_id, asset_type))
+        return grouped
+
+    def populate_asset_view(self, grouped_data: dict):
+        """Asset 그룹별로 평면 리스트로 표시 (각 Asset당 1개 항목만)"""
+        if not self.tree:
+            return
+
+        if self.history_table:
+            self.history_table.hide()
+        self.tree.show()
+        self.tree.setUpdatesEnabled(False)
+        self.tree.clear()
+
+        total_assets = 0
+        # 데이터 구조: (에셋코드, 실제이름, X_proxy이름, 날짜, 상태, 마지막변환, 수정시간, Latest, JobID, 타입)
+        for asset_code, items in sorted(grouped_data.items()):
+            # Asset 1개당 1개 항목만 생성 (부모-자식 구조 없음)
+            item = QTreeWidgetItem(self.tree)
+            item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+            item.setCheckState(0, Qt.Checked)
+
+            # 첫 번째 파일 데이터
+            first_file = items[0]
+            asset_code_val = first_file[0]    # 에셋 코드
+            real_name = first_file[1]         # 실제 이름
+            x_proxy_name = first_file[2]      # X_proxy 이름
+            ftp_date = first_file[3]          # FTP 날짜
+            # 인덱스 4: 상태
+            # 인덱스 5: last_convert
+            # 인덱스 6: mtime
+            # 인덱스 7: latest
+            # 인덱스 8: job_id
+            asset_type = first_file[9]        # 에셋 타입
+
+            # Asset 코드 표시 (ShotGrid code)
+            item.setText(1, asset_code_val)
+
+            # Asset Type 표시 (ShotGrid sg_asset_type)
+            item.setText(2, asset_type)
+
+            # X_proxy 이름
+            item.setText(3, x_proxy_name)
+
+            # FTP 날짜
+            item.setText(4, ftp_date)
+
+            # Asset의 전체 상태 계산
+            statuses = [file_item[4] for file_item in items]  # status는 인덱스 4
+            if all(s == "DONE" for s in statuses):
+                status = "DONE"
+            elif any(s == "RUNNING" for s in statuses):
+                status = "RUNNING"
+            elif any(s == "FAILED" for s in statuses):
+                status = "FAILED"
+            else:
+                status = "QUEUED"
+
+            item.setText(5, status)
+            color = self.STATUS_COLORS.get(status)
+            if color:
+                item.setForeground(5, QBrush(QColor(color)))
+
+            # 수정 시간 (가장 최근 파일 기준)
+            item.setText(6, first_file[6])  # mtime
+
+            # 마지막 변환 날짜 (첫 번째 파일 기준)
+            item.setText(7, first_file[5])  # last_convert
+
+            # Job ID (첫 번째 파일 기준)
+            item.setText(8, first_file[8])  # job_id
+
+            # Latest 상태 (모든 파일이 최신이면 ✓)
+            all_latest = all(file_item[7] for file_item in items)  # latest는 인덱스 7
+            item.setText(9, "✓" if all_latest else "✗")
+            latest_color = "#10b981" if all_latest else "#ef4444"
+            item.setForeground(9, QBrush(QColor(latest_color)))
+
+            total_assets += 1
+
+        self.tree.setUpdatesEnabled(True)
+        print(f"✓ Populated {total_assets} assets (flat asset view)")

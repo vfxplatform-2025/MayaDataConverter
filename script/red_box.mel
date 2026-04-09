@@ -1,0 +1,11 @@
+// Create Red Box - MEL Script
+// Maya Script Editor에서 직접 실행 가능
+
+string $cube[] = `polyCube -name "red_box" -width 2 -height 2 -depth 2`;
+string $shader = `shadingNode -asShader lambert -name "red_shader"`;
+setAttr ($shader + ".color") -type double3 1 0 0;
+string $sg = `sets -renderable true -noSurfaceShader true -empty -name "red_shaderSG"`;
+connectAttr -f ($shader + ".outColor") ($sg + ".surfaceShader");
+sets -e -forceElement $sg $cube[0];
+select -r $cube[0];
+print("Red box created!\n");
